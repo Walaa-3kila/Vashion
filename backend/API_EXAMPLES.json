@@ -1,0 +1,144 @@
+{
+  "notes": "Postman Collection Examples for Vashion Backend API",
+  "authentication": {
+    "description": "Get JWT token from login endpoint and use it in protected endpoints",
+    "example_header": "Authorization: Bearer <your_jwt_token>"
+  },
+  "examples": {
+    "user_registration": {
+      "method": "POST",
+      "url": "http://localhost:5000/api/users/register",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "userName": "Ahmed Hassan",
+        "email": "ahmed@example.com",
+        "password": "password123",
+        "confirmPassword": "password123"
+      }
+    },
+    "user_login": {
+      "method": "POST",
+      "url": "http://localhost:5000/api/users/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "ahmed@example.com",
+        "password": "password123"
+      }
+    },
+    "add_manual_measurements": {
+      "method": "POST",
+      "url": "http://localhost:5000/api/measurements/user/1/manual",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <token>"
+      },
+      "body": {
+        "height": 170,
+        "weight": 65,
+        "chest": 90,
+        "waist": 75,
+        "hips": 95
+      }
+    },
+    "upload_image_for_measurements": {
+      "method": "POST",
+      "url": "http://localhost:5000/api/measurements/user/1/upload-image",
+      "headers": {
+        "Authorization": "Bearer <token>"
+      },
+      "body": {
+        "type": "form-data",
+        "image": "path/to/image.jpg"
+      }
+    },
+    "generate_avatar": {
+      "method": "POST",
+      "url": "http://localhost:5000/api/avatars/user/1/generate",
+      "headers": {
+        "Authorization": "Bearer <token>"
+      },
+      "body": {}
+    },
+    "get_user_avatar": {
+      "method": "GET",
+      "url": "http://localhost:5000/api/avatars/user/1/latest",
+      "headers": {
+        "Authorization": "Bearer <token>"
+      }
+    },
+    "get_all_products": {
+      "method": "GET",
+      "url": "http://localhost:5000/api/products",
+      "headers": {}
+    },
+    "get_smart_fit_products": {
+      "method": "GET",
+      "url": "http://localhost:5000/api/products/smart-fit",
+      "headers": {}
+    },
+    "search_products": {
+      "method": "GET",
+      "url": "http://localhost:5000/api/products/search?q=shirt",
+      "headers": {}
+    },
+    "create_order": {
+      "method": "POST",
+      "url": "http://localhost:5000/api/orders",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <token>"
+      },
+      "body": {
+        "userId": 1,
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 2
+          },
+          {
+            "productId": 2,
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    "add_to_wishlist": {
+      "method": "POST",
+      "url": "http://localhost:5000/api/wishlist",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <token>"
+      },
+      "body": {
+        "userId": 1,
+        "productId": 5
+      }
+    },
+    "create_try_on": {
+      "method": "POST",
+      "url": "http://localhost:5000/api/try-on",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <token>"
+      },
+      "body": {
+        "userId": 1,
+        "productId": 1,
+        "avatarId": 1,
+        "resultUrl": "http://example.com/result.png"
+      }
+    }
+  },
+  "database_setup": {
+    "host": "localhost",
+    "port": 3306,
+    "user": "root",
+    "password": "Ms@@56200",
+    "database": "vashion",
+    "setup_command": "mysql -u root -p < database.sql"
+  }
+}
